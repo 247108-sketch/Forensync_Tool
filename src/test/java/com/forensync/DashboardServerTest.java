@@ -28,7 +28,27 @@ public final class DashboardServerTest {
             HttpClient client = HttpClient.newHttpClient();
             String base = server.getBaseUrl();
 
-            // 1. Initial state must report hasData=false (no fake statistics)
+            // 1. Static dashboard UI assets must be served cleanly
+            HttpResponse<String> indexResp = client.send(
+                    HttpRequest.newBuilder(URI.create(base + "/")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString()
+            );
+            Assertions.assertEquals(200, indexResp.statusCode(), "GET / status");
+            Assertions.assertTrue(indexResp.body().contains("Metadata Analysis"), "Dashboard HTML contains all views");
+
+            HttpResponse<String> cssResp = client.send(
+                    HttpRequest.newBuilder(URI.create(base + "/styles.css")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString()
+            );
+            Assertions.assertEquals(200, cssResp.statusCode(), "GET /styles.css status");
+
+            HttpResponse<String> jsResp = client.send(
+                    HttpRequest.newBuilder(URI.create(base + "/app.js")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString()
+            );
+            Assertions.assertEquals(200, jsResp.statusCode(), "GET /app.js status");
+
+            // 2. Initial state must report hasData=false (no fake statistics)
             HttpResponse<String> initialState = client.send(
                     HttpRequest.newBuilder(URI.create(base + "/api/state")).GET().build(),
                     HttpResponse.BodyHandlers.ofString()
