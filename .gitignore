@@ -1,0 +1,16 @@
+# Compiled Java outputs
+out/
+target/
+build/
+*.class
+
+# Generated forensic demo datasets & local case reports
+demo-evidence/
+reports/
+
+# IDE & OS artifacts
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
